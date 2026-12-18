@@ -52,6 +52,8 @@ test("live scan: camera frames get a stable answer, then a saved full report", a
   // the report was also saved: it opens from My Scoutings
   await report.getByTestId("live-report-history").click();
   await page.waitForURL(/\/history\/[0-9a-f]{32}$/, { timeout: 30_000 });
+  // the URL changes before React draws the new page (navigations are transitions): wait for the saved report itself
+  await expect(page.getByTestId("scan-disease")).toBeVisible();
   await expect(page.getByText("Early blight").first()).toBeVisible();
   await expect(page.getByTestId("disclaimer")).toBeVisible();
   await context.close();

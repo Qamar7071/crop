@@ -32,7 +32,7 @@ function ScanRow({ scan }: { scan: ScanSummary }) {
     },
   });
   return (
-    <li className="overflow-hidden rounded-2xl bg-white shadow-sm" data-testid="scan-row">
+    <li className="overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-shadow hover:shadow-lift" data-testid="scan-row">
       <div className="flex items-center justify-between bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-600">
         <span>{t("history.recognition")}</span>
         <span className="latin">{formatDate(scan.created_at, lang)}</span>
@@ -119,7 +119,7 @@ export function HistoryPage() {
           </Button>
         </div>
         {showFilters && (
-          <div className="grid gap-3 rounded-2xl bg-white p-4 shadow-sm sm:grid-cols-2">
+          <div className="grid gap-3 rounded-2xl border border-line bg-white p-4 shadow-card sm:grid-cols-2">
             <select value={filters.disease} onChange={(e) => setFilters({ ...filters, disease: e.target.value })} className="rounded-lg border border-gray-300 px-3 py-2" aria-label={t("history.allDiseases")}>
               <option value="">{t("history.allDiseases")}</option>
               {(model.data?.classes ?? []).map((c) => (

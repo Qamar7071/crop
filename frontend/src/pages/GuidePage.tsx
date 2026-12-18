@@ -5,6 +5,7 @@ import { BookOpen, CalendarDays, CloudSun, Lightbulb, ScanLine, Sprout, type Luc
 import { Link } from "react-router";
 
 import { PageShell } from "../components/PageShell";
+import { PHOTOS } from "../lib/photos";
 import { ErrorBanner, Skeleton } from "../components/ui";
 import { useI18n } from "../i18n";
 import { api, type CropSummary } from "../lib/api";
@@ -13,7 +14,7 @@ function CropCard({ crop }: { crop: CropSummary }) {
   const { t } = useI18n();
   const pending = crop.status === "pending";
   return (
-    <Link to={`/crops/${crop.id}`} className="flex h-full flex-col gap-1 rounded-2xl bg-white p-4 shadow-sm transition hover:ring-4 hover:ring-brand-200" data-testid={`guide-crop-${crop.id}`}>
+    <Link to={`/crops/${crop.id}`} className="flex h-full flex-col gap-1 rounded-2xl border border-line bg-white p-4 shadow-card transition hover:ring-4 hover:ring-brand-200" data-testid={`guide-crop-${crop.id}`}>
       <span className="flex items-center gap-2">
         <Sprout className="h-5 w-5 text-brand-700" aria-hidden="true" />
         <span className="text-lg font-bold text-gray-900">{crop.name.en}</span>
@@ -42,11 +43,11 @@ export function GuidePage() {
   const local = (crops.data?.items ?? []).filter((c) => gb.has(c.id));
   const other = (crops.data?.items ?? []).filter((c) => !gb.has(c.id));
   return (
-    <PageShell title={t("guide.title")} lead={t("guide.lead")}>
+    <PageShell image={PHOTOS.wheat.src} eyebrow={t("app.name")} title={t("guide.title")} lead={t("guide.lead")}>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" data-testid="guide-links">
         {LINKS.map(({ to, key, body, icon: Icon }) => (
           <li key={to}>
-            <Link to={to} className="flex h-full items-start gap-3 rounded-2xl bg-white p-4 shadow-sm transition hover:ring-4 hover:ring-brand-200">
+            <Link to={to} className="flex h-full items-start gap-3 rounded-2xl border border-line bg-white p-4 shadow-card transition hover:ring-4 hover:ring-brand-200">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white" aria-hidden="true">
                 <Icon className="h-5 w-5" />
               </span>

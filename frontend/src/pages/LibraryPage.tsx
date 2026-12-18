@@ -18,7 +18,7 @@ export function LibraryPage() {
 
   return (
     <PageShell title={t("library.title")} lead={t("library.lead")}>
-      <div className="rounded-2xl bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-card">
         <label className="relative block">
           <span className="sr-only">{t("library.search")}</span>
           <Search className="pointer-events-none absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" aria-hidden="true" />
@@ -52,7 +52,7 @@ export function LibraryPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="library-grid">
           {list.data.items.map((item) => (
             <li key={item.id}>
-              <Link to={`/library/${encodeURIComponent(item.id)}`} className="block h-full overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-md">
+              <Link to={`/library/${encodeURIComponent(item.id)}`} className="group block h-full overflow-hidden rounded-2xl border border-line bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
                 {item.image ? (
                   <img src={item.image} alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" />
                 ) : (

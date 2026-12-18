@@ -1,13 +1,13 @@
 /* CropDoc GB service worker: makes the app installable and useful without a connection.
 
    What works offline (after it was opened once with a connection):
-   * the app itself (pages, scripts, styles, icons, example and library photos),
+   * the app itself (pages, scripts, styles, icons, example, library and banner photos),
    * farming knowledge: crops, tips, disease library, translations ("stale while revalidate": shown at once from
      the phone, refreshed in the background when online),
    * scan reports already opened ("network first": the newest when online, the saved copy when offline).
    Never cached: predictions, the assistant, farm sync and every other request that changes data. Disease
    detection needs the server and is never claimed to work offline. */
-const SHELL_CACHE = "cropdoc-shell-v4";
+const SHELL_CACHE = "cropdoc-shell-v5";
 const DATA_CACHE = "cropdoc-data-v1";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/logo.svg", "/icons/icon-192.png"];
 const KNOWLEDGE = /^\/api\/(crops|tips|diseases|model|i18n)(\/|$)/;
@@ -78,5 +78,5 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(fetch(event.request).catch(() => caches.match("/")));
     return;
   }
-  if (/^\/(assets|examples|library|icons)\//.test(url.pathname)) event.respondWith(cacheFirst(event.request));
+  if (/^\/(assets|examples|library|icons|photos)\//.test(url.pathname)) event.respondWith(cacheFirst(event.request));
 });

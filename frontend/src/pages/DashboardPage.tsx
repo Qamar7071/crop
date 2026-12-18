@@ -19,7 +19,7 @@ function CountChart({ data, horizontal = false }: { data: CountItem[]; horizonta
             <XAxis type="number" allowDecimals={false} />
             <YAxis type="category" dataKey="label" width={190} tick={{ fontSize: 12 }} />
             <Tooltip />
-            <Bar isAnimationActive={false} dataKey="count" fill="#15803d" radius={[0, 6, 6, 0]} />
+            <Bar isAnimationActive={false} dataKey="count" fill="#1d7a4e" radius={[0, 6, 6, 0]} />
           </BarChart>
         ) : (
           <BarChart data={data} margin={{ left: -10, right: 8 }}>
@@ -27,7 +27,7 @@ function CountChart({ data, horizontal = false }: { data: CountItem[]; horizonta
             <XAxis dataKey="label" tick={{ fontSize: 12 }} />
             <YAxis allowDecimals={false} />
             <Tooltip />
-            <Bar isAnimationActive={false} dataKey="count" fill="#15803d" radius={[6, 6, 0, 0]} />
+            <Bar isAnimationActive={false} dataKey="count" fill="#1d7a4e" radius={[6, 6, 0, 0]} />
           </BarChart>
         )}
       </ResponsiveContainer>
@@ -69,7 +69,7 @@ export function DashboardPage() {
               { label: t("dashboard.diseased"), value: stats.data.diseased_scans },
               { label: t("dashboard.feedback"), value: `${stats.data.feedback.correct} / ${stats.data.feedback.total}` },
             ].map((tile) => (
-              <div key={tile.label} className="rounded-2xl bg-white p-5 shadow-sm">
+              <div key={tile.label} className="rounded-2xl border border-line bg-white p-5 shadow-card">
                 <dt className="text-sm text-gray-600">{tile.label}</dt>
                 <dd className="mt-1 text-3xl font-bold text-brand-800 latin">{tile.value}</dd>
               </div>

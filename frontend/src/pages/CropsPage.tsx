@@ -4,6 +4,7 @@ import { ArrowLeft, CalendarDays, ExternalLink, Leaf, ScanLine, ShieldAlert, Spr
 import { Link, useParams } from "react-router";
 
 import { PageShell } from "../components/PageShell";
+import { PHOTOS } from "../lib/photos";
 import { BiHeading, BiList, BiText, Ur } from "../components/report/Bilingual";
 import { Card, Disclaimer, ErrorBanner, Skeleton } from "../components/ui";
 import { useI18n } from "../i18n";
@@ -13,7 +14,7 @@ export function CropsPage() {
   const { t } = useI18n();
   const crops = useQuery({ queryKey: ["crops"], queryFn: api.crops, staleTime: Infinity });
   return (
-    <PageShell title={t("crops.title")} lead={t("crops.lead")}>
+    <PageShell image={PHOTOS.potato.src} eyebrow={t("app.name")} title={t("crops.title")} lead={t("crops.lead")}>
       {crops.isPending && <Skeleton className="h-72 w-full" />}
       {crops.isError && <ErrorBanner error={crops.error} onRetry={() => crops.refetch()} />}
       {crops.data && (
@@ -23,7 +24,7 @@ export function CropsPage() {
               <li key={crop.id}>
                 <Link
                   to={`/crops/${crop.id}`}
-                  className="flex h-full flex-col gap-2 rounded-2xl bg-white p-5 shadow-[0_10px_30px_-12px_rgba(6,39,22,0.35)] transition hover:ring-4 hover:ring-brand-200"
+                  className="flex h-full flex-col gap-2 rounded-2xl bg-white p-5 border border-line shadow-card transition hover:ring-4 hover:ring-brand-200"
                   data-testid={`crop-${crop.id}`}
                 >
                   <div className="flex items-center gap-3">

@@ -4,6 +4,7 @@ import { CloudOff, CloudRain, Droplet, LocateFixed, MapPin, Search, Thermometer,
 import { useState, type FormEvent } from "react";
 
 import { PageShell } from "../components/PageShell";
+import { PHOTOS } from "../lib/photos";
 import { Button, Card, Skeleton } from "../components/ui";
 import { useI18n } from "../i18n";
 import { api, type Bilingual } from "../lib/api";
@@ -45,7 +46,7 @@ export function WeatherPage() {
   }
 
   return (
-    <PageShell title={t("weather.pageTitle")} lead={t("weather.pageLead")}>
+    <PageShell image={PHOTOS.valley.src} eyebrow={t("app.name")} title={t("weather.pageTitle")} lead={t("weather.pageLead")}>
       <Card className="!p-5">
         <div className="grid gap-3 md:grid-cols-[1fr_1.4fr_auto] md:items-end">
           <label className="block text-sm font-semibold text-gray-800">

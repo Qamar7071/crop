@@ -17,7 +17,7 @@ const ICONS: Record<string, LucideIcon> = {
 export function TipCard({ tip, className = "" }: { tip: Tip; className?: string }) {
   const Icon = ICONS[tip.icon] ?? Sprout;
   return (
-    <div className={`flex gap-3 rounded-2xl bg-white p-4 shadow-[0_10px_30px_-12px_rgba(6,39,22,0.35)] ${className}`} data-testid="tip">
+    <div className={`flex gap-3 rounded-2xl bg-white p-4 border border-line shadow-card ${className}`} data-testid="tip">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700" aria-hidden="true">
         <Icon className="h-5 w-5" />
       </span>

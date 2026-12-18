@@ -5,6 +5,8 @@ import { BrowserRouter } from "react-router";
 
 import { App } from "./App";
 import { I18nProvider } from "./i18n";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/plus-jakarta-sans/wght.css";
 import "@fontsource/noto-nastaliq-urdu/arabic-400.css";
 import "@fontsource/noto-nastaliq-urdu/arabic-700.css";
 import "./index.css";

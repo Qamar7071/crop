@@ -1,0 +1,8 @@
+Photographs in this folder come from Wikimedia Commons. They were resized and re-encoded as WebP (metadata removed); otherwise unchanged.
+
+terraces-khaplu.webp: "Terraced fields of Khaplu valley" by Vasiq Eqbal, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Terraced_fields_of_Khaplu_valley.jpg
+potato-naltar.webp: "Potato fields, Naltar, Gilgit-Baltistan" by Thealimir, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Potato_Fields,_Naltar,_Gilgit_Baltistan.jpg
+wheat-gold.webp: "Gold wheat fields in Pakistan" by Trecherouss Utopiia, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Gold_wheat_fields_in_Pakistan.jpg
+orchard-altit.webp: "Royal Garden at Altit Fort, Hunza" by Ali Azlan, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Royal_Garden_at_Altit_Fort,_Hunza.jpg
+hunza-valley.webp: "Hunza valley view" by Naveedsharif, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hunza_valley_view.jpg
+handarap-sowing.webp: "Handarap valley: the sowing season" by Sanam Mir Ghazi, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Handarap_Valley-_the_sowing_season.jpg

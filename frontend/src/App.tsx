@@ -2,11 +2,12 @@ import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router";
 
 import { Footer } from "./components/Footer";
+import { useI18n } from "./i18n";
 import { TranslationNotice } from "./components/LanguagePicker";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { MobileNav } from "./components/MobileNav";
-import { TopBar } from "./components/TopBar";
-import { Skeleton } from "./components/ui";
+import { Sidebar, TopBar } from "./components/TopBar";
+import { Skeleton, Toaster } from "./components/ui";
 import { AboutPage, NotFoundPage } from "./pages/AboutPage";
 import { AssistantPage } from "./pages/AssistantPage";
 import { CropDetailPage, CropsPage } from "./pages/CropsPage";
@@ -33,7 +34,8 @@ const AdminPage = lazy(() => import("./pages/AdminPage").then((m) => ({ default:
 
 function PageLoading() {
   return (
-    <div className="mx-auto max-w-6xl space-y-4 px-4 py-8" data-testid="page-loading">
+    <div className="mx-auto max-w-[1320px] space-y-4 px-4 py-8 lg:px-8" data-testid="page-loading">
+      <Skeleton className="h-10 w-72" />
       <Skeleton className="h-24 w-full" />
       <Skeleton className="h-72 w-full" />
     </div>
@@ -50,10 +52,18 @@ function ScrollToTop() {
 }
 
 export function App() {
+  const { t } = useI18n();
+  const { pathname } = useLocation();
+  // Live Scan is a camera page: full width, no sidebar, so the camera view keeps its size on laptops
+  const immersive = pathname === "/live";
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className={`flex min-h-screen flex-col ${immersive ? "" : "lg:ps-[264px]"}`}>
       <ScrollToTop />
-      <TopBar />
+      <a href="#main" className="sr-only z-[70] rounded-lg bg-white px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:start-3">
+        {t("shell.skip")}
+      </a>
+      <Sidebar hidden={immersive} />
+      <TopBar immersive={immersive} />
       <TranslationNotice />
       <OfflineBanner />
       <main className="flex-1" id="main">
@@ -87,6 +97,7 @@ export function App() {
       </main>
       <Footer />
       <MobileNav />
+      <Toaster />
     </div>
   );
 }
