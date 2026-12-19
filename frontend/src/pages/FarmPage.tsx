@@ -25,6 +25,7 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "re
 import { Link, useNavigate, useParams } from "react-router";
 
 import { PageShell } from "../components/PageShell";
+import { PHOTOS } from "../lib/photos";
 import { Button, Card, Skeleton } from "../components/ui";
 import { useI18n } from "../i18n";
 import { api } from "../lib/api";
@@ -248,7 +249,7 @@ function CropSummary({ fields, activities }: { fields: FarmRecord<FieldData>[]; 
       <h2 className="mb-3 text-lg font-bold text-gray-900">{t("farm.byCrop")}</h2>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g) => (
-          <li key={g.crop} className="rounded-2xl bg-white p-4 shadow-sm" data-testid={`crop-summary-${g.crop}`}>
+          <li key={g.crop} className="rounded-2xl border border-line bg-white p-4 shadow-card" data-testid={`crop-summary-${g.crop}`}>
             <p className="text-lg font-bold text-gray-900">{t(`farm.crops.${g.crop}`)}</p>
             <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
               <dt className="text-gray-600">{t("farm.fields")}</dt>
@@ -318,7 +319,7 @@ export function FarmPage() {
   const [adding, setAdding] = useState(false);
   if (!farm.ready) return <PageShell title={t("farm.title")}><Skeleton className="h-72 w-full" /></PageShell>;
   return (
-    <PageShell title={t("farm.title")} lead={t("farm.lead")} actions={<SyncChip state={farm.sync} onSync={farm.runSync} />}>
+    <PageShell image={PHOTOS.orchard.src} eyebrow={t("app.name")} title={t("farm.title")} lead={t("farm.lead")} actions={<SyncChip state={farm.sync} onSync={farm.runSync} />}>
       {farm.failed && <p className="rounded-xl bg-red-50 p-4 text-sm text-red-900">{t("farm.storageBlocked")}</p>}
       <ProfileCard profile={farm.profile} onSave={(data) => void farm.save("profile", data, "profile-main")} />
       <CropSummary fields={farm.fields} activities={farm.activities} />
@@ -355,7 +356,7 @@ export function FarmPage() {
               const last = farm.activities.find((a) => a.data.fieldId === f.id);
               return (
                 <li key={f.id}>
-                  <Link to={`/farm/fields/${f.id}`} className="block rounded-2xl bg-white p-4 shadow-sm transition hover:ring-4 hover:ring-brand-200" data-testid="field-card">
+                  <Link to={`/farm/fields/${f.id}`} className="block rounded-2xl border border-line bg-white p-4 shadow-card transition hover:ring-4 hover:ring-brand-200" data-testid="field-card">
                     <p className="text-lg font-bold text-gray-900">{f.data.name}</p>
                     <p className="text-sm text-gray-700">
                       {t(`farm.crops.${f.data.crop}`)}

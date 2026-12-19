@@ -34,13 +34,13 @@ export function GradcamViewer({
   return (
     <div>
       <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-gray-900">
-        <ImageIcon className="h-5 w-5 text-brand-700" aria-hidden="true" />
+        <ImageIcon className="h-5 w-5 text-brand-600" aria-hidden="true" />
         {t("result.gradcam")}
       </h3>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group relative block w-full overflow-hidden rounded-xl"
+        className="group relative block w-full overflow-hidden rounded-2xl ring-1 ring-line"
         aria-label={t("result.enlarge")}
         data-testid="gradcam-thumb"
       >
@@ -52,7 +52,7 @@ export function GradcamViewer({
       <p className="mt-1.5 text-xs text-gray-600" data-testid="gradcam-help">{help}</p>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={t("result.gradcam")}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/70 p-4 backdrop-blur-sm animate-fade-in" role="dialog" aria-modal="true" aria-label={t("result.gradcam")}>
           <div className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-2xl">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-lg font-bold">{t("result.gradcam")}</h3>

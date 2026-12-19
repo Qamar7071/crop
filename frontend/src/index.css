@@ -1,33 +1,119 @@
 @import "tailwindcss";
 
 /* Design tokens (original CropDoc GB palette; contrast-checked for WCAG AA where text sits on them) */
+/* ─────────────────────────────────────────────────────────────────────────────────────────────
+   CropDoc GB design system ("Terrace"): deep valley green, warm stone neutrals and an apricot accent
+   taken from Gilgit-Baltistan's orchards. Contrast-checked for WCAG AA wherever text sits on a colour.
+   Tailwind's own gray scale is replaced by warm stone neutrals so every page shares one palette.
+   ───────────────────────────────────────────────────────────────────────────────────────────── */
 @theme {
-  --color-brand-950: #062716;
-  --color-brand-900: #0b3d1f;
-  --color-brand-850: #0e4724;
-  --color-brand-800: #11532b;
-  --color-brand-700: #15803d; /* buttons with white text: 5.0:1 */
-  --color-brand-600: #16a34a;
-  --color-brand-500: #22c55e;
-  --color-brand-400: #4ade80; /* accent text on dark green: 6.7:1 */
-  --color-brand-200: #bbf7d0;
-  --color-brand-100: #dcfce7;
-  --color-brand-50: #f0fdf4;
-  --color-page: #e7f2e9;
-  --font-sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-brand-950: #061d14;
+  --color-brand-900: #0b2e20;
+  --color-brand-850: #0e3a28;
+  --color-brand-800: #124a33;
+  --color-brand-700: #17613f; /* buttons with white text: 7.1:1 */
+  --color-brand-600: #1d7a4e;
+  --color-brand-500: #2f9a63;
+  --color-brand-400: #63c58e; /* accent text on dark green: 7.4:1 */
+  --color-brand-300: #9ddcb7;
+  --color-brand-200: #c6ecd4;
+  --color-brand-100: #e2f5e8;
+  --color-brand-50: #f1faf4;
+
+  /* apricot accent: highlights, the "scan" call to action on dark surfaces */
+  --color-apricot-700: #a4501a;
+  --color-apricot-600: #c7651f;
+  --color-apricot-500: #e07b2c;
+  --color-apricot-400: #f19a52;
+  --color-apricot-300: #f7bf8a;
+  --color-apricot-200: #fbd9b8;
+  --color-apricot-100: #fdebd9;
+  --color-apricot-50: #fef6ee;
+
+  /* warm stone neutrals (replace Tailwind gray everywhere) */
+  --color-gray-50: #f8f7f4;
+  --color-gray-100: #f1efea;
+  --color-gray-200: #e5e2da;
+  --color-gray-300: #d3cfc4;
+  --color-gray-400: #a8a397;
+  --color-gray-500: #7b776c;
+  --color-gray-600: #5d5a51;
+  --color-gray-700: #45433c;
+  --color-gray-800: #2c2b26;
+  --color-gray-900: #1b1c18;
+  --color-gray-950: #0f100d;
+
+  --color-page: #f6f4ee;
+  --color-line: #e7e3d9;
+
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Segoe UI", "Noto Sans Arabic", serif;
+
+  --shadow-card: 0 1px 2px rgba(20, 30, 22, 0.04), 0 6px 20px -10px rgba(16, 44, 30, 0.16);
+  --shadow-lift: 0 2px 4px rgba(20, 30, 22, 0.05), 0 18px 40px -18px rgba(16, 44, 30, 0.32);
+  --shadow-glow: 0 10px 30px -10px rgba(23, 97, 63, 0.55);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-sheet-up: sheet-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
 }
 
 body {
   @apply bg-page text-gray-900 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+html[lang="ur"] body,
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3,
+html[lang="ur"] .font-display {
+  font-family: var(--font-urdu);
+  letter-spacing: 0;
 }
 
 html[lang="ur"] body {
-  font-family: var(--font-urdu);
   line-height: 1.9;
 }
 
@@ -36,6 +122,7 @@ html[lang="ur"] body {
 [lang="ur"] {
   font-family: var(--font-urdu);
   line-height: 2.1;
+  letter-spacing: 0;
 }
 
 /* Keep numbers and Latin names readable inside Urdu text */
@@ -43,15 +130,47 @@ html[lang="ur"] .latin {
   font-family: var(--font-sans);
 }
 
+/* hide scrollbars on horizontal chip rows while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* photo treatments */
+.photo-fade-bottom {
+  background: linear-gradient(180deg, rgba(6, 29, 20, 0) 30%, rgba(6, 29, 20, 0.82) 100%);
+}
+.photo-fade-side {
+  background: linear-gradient(90deg, rgba(6, 29, 20, 0.94) 0%, rgba(6, 29, 20, 0.78) 38%, rgba(6, 29, 20, 0.18) 75%, rgba(6, 29, 20, 0.05) 100%);
+}
+[dir="rtl"] .photo-fade-side {
+  background: linear-gradient(270deg, rgba(6, 29, 20, 0.94) 0%, rgba(6, 29, 20, 0.78) 38%, rgba(6, 29, 20, 0.18) 75%, rgba(6, 29, 20, 0.05) 100%);
+}
+@media (max-width: 767px) {
+  .photo-fade-side,
+  [dir="rtl"] .photo-fade-side {
+    background: linear-gradient(180deg, rgba(6, 29, 20, 0.55) 0%, rgba(6, 29, 20, 0.88) 70%, rgba(6, 29, 20, 0.95) 100%);
+  }
+}
+
+/* subtle topographic texture for dark bands (pure CSS, no image request) */
+.contour {
+  background-image:
+    radial-gradient(900px 320px at 100% 0%, rgba(99, 197, 142, 0.16), transparent 70%),
+    radial-gradient(600px 260px at 0% 100%, rgba(224, 123, 44, 0.1), transparent 70%),
+    repeating-radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px);
+}
+
 :focus-visible {
-  outline: 3px solid #f59e0b;
+  outline: 3px solid #e07b2c;
   outline-offset: 2px;
 }
 
+/* legacy wrapper kept for pages that still use it: now a plain warm page */
 .page-backdrop {
-  background:
-    radial-gradient(1200px 380px at 85% -60px, rgba(74, 222, 128, 0.18), transparent 70%),
-    linear-gradient(180deg, #0b3d1f 0, #0b3d1f 300px, #dcebdf 300px, #e7f2e9 100%);
+  background: transparent;
 }
 
 /* Print stylesheet: "Download report" prints only the result card */
@@ -105,7 +224,12 @@ html[lang="ur"] .latin {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-scan,
-  .animate-pulse {
+  .animate-pulse,
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-sheet-up,
+  .animate-orbit,
+  .animate-typing span {
     animation: none !important;
   }
 }
@@ -149,5 +273,57 @@ html[lang="ur"] .latin {
   .animate-live-sweep,
   .animate-live-lock {
     animation: none !important;
+  }
+}
+
+/* scanner: light beam sweeping over the photo while the model works */
+@keyframes beam {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+.animate-beam {
+  animation: beam 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-orbit {
+  animation: orbit 1.2s linear infinite;
+}
+
+/* assistant typing dots */
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.animate-typing span {
+  animation: typing 1.2s infinite ease-in-out;
+}
+.animate-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.animate-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-beam {
+    animation: none !important;
+    top: 50% !important;
   }
 }

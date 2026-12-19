@@ -137,9 +137,9 @@ export function LiveScanPage() {
   );
 
   return (
-    <div className="bg-gray-950 lg:bg-[linear-gradient(180deg,#0b3d1f_0,#0b3d1f_300px,#dcebdf_300px,#e7f2e9_100%)]">
+    <div className="bg-gray-950 lg:bg-page">
       <div className="mx-auto grid max-w-[1480px] gap-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(380px,0.7fr)] lg:gap-6 lg:px-6 lg:py-5">
-        <div className="h-[min(66dvh,640px)] min-h-[380px] lg:sticky lg:top-[100px] lg:h-[calc(100dvh-128px)] lg:overflow-hidden lg:rounded-3xl lg:shadow-2xl">
+        <div className="h-[min(66dvh,640px)] min-h-[380px] lg:sticky lg:top-20 lg:h-[calc(100dvh-128px)] lg:overflow-hidden lg:rounded-3xl lg:shadow-2xl">
           <LiveViewport
             videoRef={videoRef}
             viewRef={viewRef}
@@ -167,7 +167,7 @@ export function LiveScanPage() {
           />
         </div>
 
-        <div className="rounded-t-3xl bg-white px-4 pt-5 pb-8 lg:rounded-3xl lg:p-6 lg:shadow-[0_10px_30px_-12px_rgba(6,39,22,0.35)]">
+        <div className="rounded-t-3xl bg-white px-4 pt-5 pb-8 lg:rounded-3xl lg:border lg:border-line lg:p-6 lg:shadow-card">
           <header className="mb-4">
             <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
               <ScanLine className="h-7 w-7 text-brand-700" aria-hidden="true" />

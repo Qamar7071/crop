@@ -49,7 +49,7 @@ function CompareBars({ rows }: { rows: { name: string; accuracy: number | null; 
           <YAxis domain={[0, 1]} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} />
           <Tooltip formatter={(v) => percent(Number(v))} />
           <Legend />
-          <Bar isAnimationActive={false} dataKey={t("field.accuracy")} fill="#15803d" radius={[6, 6, 0, 0]} />
+          <Bar isAnimationActive={false} dataKey={t("field.accuracy")} fill="#1d7a4e" radius={[6, 6, 0, 0]} />
           <Bar isAnimationActive={false} dataKey={t("field.macroF1")} fill="#86efac" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
@@ -153,7 +153,7 @@ function FieldModelSection({ data }: { data: Json }) {
             <Tooltip formatter={(v) => percent(Number(v))} />
             <Legend />
             <Bar isAnimationActive={false} dataKey="v1" name={`v1 · ${t("field.accuracy")}`} fill="#86efac" radius={[6, 6, 0, 0]} />
-            <Bar isAnimationActive={false} dataKey="v2" name={`v2 · ${t("field.accuracy")}`} fill="#15803d" radius={[6, 6, 0, 0]} />
+            <Bar isAnimationActive={false} dataKey="v2" name={`v2 · ${t("field.accuracy")}`} fill="#1d7a4e" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -212,10 +212,10 @@ function FewShotSection({ data }: { data: Json }) {
           <YAxis domain={[0, 1]} tickFormatter={(v: number) => `${Math.round(v * 100)}%`} />
           <Tooltip formatter={(v) => percent(Number(v))} />
           <Legend verticalAlign="top" />
-          <Line isAnimationActive={false} type="monotone" dataKey="accuracy" name={t("field.accuracy")} stroke="#15803d" strokeWidth={3}>
-            <ErrorBar dataKey="error" width={6} stroke="#15803d" />
+          <Line isAnimationActive={false} type="monotone" dataKey="accuracy" name={t("field.accuracy")} stroke="#1d7a4e" strokeWidth={3}>
+            <ErrorBar dataKey="error" width={6} stroke="#1d7a4e" />
           </Line>
-          <Line isAnimationActive={false} type="monotone" dataKey="macro_f1" name={t("field.macroF1")} stroke="#f59e0b" strokeWidth={2} />
+          <Line isAnimationActive={false} type="monotone" dataKey="macro_f1" name={t("field.macroF1")} stroke="#e07b2c" strokeWidth={2} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -268,9 +268,9 @@ function CalibrationSection({ data }: { data: Json }) {
       {Array.isArray(data.reliability_test) && (
         <ReliabilityChart
           series={[
-            { label: t("field.lab"), bins: data.reliability_test as Json[], colour: "#15803d" },
+            { label: t("field.lab"), bins: data.reliability_test as Json[], colour: "#1d7a4e" },
             ...(Array.isArray(data.reliability_plantdoc)
-              ? [{ label: t("field.field"), bins: data.reliability_plantdoc as Json[], colour: "#f59e0b" }]
+              ? [{ label: t("field.field"), bins: data.reliability_plantdoc as Json[], colour: "#e07b2c" }]
               : []),
           ]}
         />
